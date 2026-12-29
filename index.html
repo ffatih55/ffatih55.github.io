@@ -1,297 +1,482 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fatih</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <style>
-        :root {
-            --bg: #070708;
-            --text: #f4f4f5;
-            --muted: #52525b;
-            --line: rgba(255, 255, 255, 0.08);
-            --hover-bg: rgba(255, 255, 255, 0.03);
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fatih</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', sans-serif;
-            -webkit-user-select: none;
-            user-select: none;
-        }
+    body {
+      background: #020202;
+      color: #f4f4f2;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+      position: relative;
+      padding: 56px 20px;
+      -webkit-font-smoothing: antialiased;
+    }
 
-        body {
-            background-color: var(--bg);
-            color: var(--text);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            padding: 72px 24px;
-            position: relative;
-        }
+    /* Gerçekçi Hacimsel Işık Canvası */
+    #lightCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
 
-        /* Üstten hafif beyaz ışık süzmesi */
-        body::before {
-            content: "";
-            position: fixed;
-            top: -150px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 650px;
-            height: 320px;
-            background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
-            pointer-events: none;
-            z-index: -1;
-        }
+    /* İnce sinematik film grain */
+    .grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
 
-        .container {
-            width: 100%;
-            max-width: 640px;
-            display: flex;
-            flex-direction: column;
-            gap: 44px;
-        }
+    /* Ana İçerik */
+    .container {
+      width: 100%;
+      max-width: 660px;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
 
-        /* Üst Kısım: Özel Tipografik Fatih Başlığı */
-        header {
-            padding-bottom: 24px;
-            border-bottom: 1px solid var(--line);
-            display: flex;
-            align-items: center;
-        }
+    /* Başlık */
+    .header {
+      padding-bottom: 22px;
+      border-bottom: 1px solid rgba(255, 252, 240, 0.08);
+    }
 
-        header h1 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 38px;
-            font-weight: 700;
-            letter-spacing: -1.5px;
-            background: linear-gradient(135deg, #ffffff 30%, #71717a 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+    .name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 3.6rem;
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      display: inline-block;
+      color: rgba(255, 253, 248, 0.94);
+      text-shadow: 0 4px 28px rgba(255, 248, 224, 0.25);
+      transition: text-shadow 0.3s ease, transform 0.3s ease;
+    }
 
-        /* Üst Blok Grid */
-        .links-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 16px 40px;
-        }
+    .name:hover {
+      text-shadow: 0 6px 36px rgba(255, 248, 224, 0.48);
+      transform: translateY(-1px);
+    }
 
-        /* Alt Blok: Sol ve Sağ Sütun */
-        .two-columns {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 16px 40px;
-            align-items: start;
-        }
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
 
-        .link-col {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, rgba(255, 252, 240, 0.02), rgba(255, 252, 240, 0.09), rgba(255, 252, 240, 0.02));
+    }
 
-        .link-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 14px 12px;
-            border-radius: 8px;
-            text-decoration: none;
-            color: var(--text);
-            transition: all 0.2s ease;
-        }
+    /* Fiziksel Cam Kartlar (Clear Glass) */
+    .card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 18px;
+      border-radius: 14px;
+      text-decoration: none;
+      color: rgba(255, 253, 248, 0.92);
+      background: linear-gradient(
+        180deg,
+        rgba(255, 253, 245, 0.055) 0%,
+        rgba(255, 253, 245, 0.02) 100%
+      );
+      backdrop-filter: blur(22px) saturate(130%);
+      -webkit-backdrop-filter: blur(22px) saturate(130%);
+      border: 1px solid rgba(255, 252, 240, 0.09);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 253, 242, 0.18),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+        0 10px 30px rgba(0, 0, 0, 0.45);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.28s ease,
+                  background 0.28s ease,
+                  box-shadow 0.28s ease;
+      overflow: hidden;
+    }
 
-        .link-item:hover {
-            background: var(--hover-bg);
-            padding-left: 18px;
-        }
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        260px circle at var(--mx, 50%) var(--my, -20%),
+        rgba(255, 250, 232, 0.13),
+        transparent 60%
+      );
+      opacity: 0;
+      transition: opacity 0.28s ease;
+      pointer-events: none;
+    }
 
-        .link-left {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
+    .card:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(
+        180deg,
+        rgba(255, 253, 245, 0.085) 0%,
+        rgba(255, 253, 245, 0.032) 100%
+      );
+      border-color: rgba(255, 250, 232, 0.26);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 253, 242, 0.34),
+        0 14px 36px rgba(0, 0, 0, 0.58),
+        0 0 28px rgba(255, 248, 220, 0.07);
+      color: #fff;
+    }
 
-        .link-left i, .link-left svg {
-            font-size: 17px;
-            width: 20px;
-            height: 17px;
-            text-align: center;
-            color: #d4d4d8;
-            fill: currentColor;
-            transition: color 0.2s ease;
-            flex-shrink: 0;
-        }
+    .card:hover::after {
+      opacity: 1;
+    }
 
-        .link-item:hover .link-left i,
-        .link-item:hover .link-left svg {
-            color: #ffffff;
-        }
+    .card-left {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      font-size: 0.94rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
 
-        .link-name {
-            font-size: 15px;
-            font-weight: 500;
-        }
+    .icon {
+      width: 19px;
+      height: 19px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 252, 242, 0.82);
+      flex-shrink: 0;
+    }
 
-        /* Sağdaki Sadece Ok İkonu */
-        .link-arrow {
-            font-size: 12px;
-            color: var(--muted);
-            transition: all 0.2s ease;
-        }
+    .icon svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
 
-        .link-item:hover .link-arrow {
-            color: #ffffff;
-            transform: translate(2px, -2px);
-        }
+    .arrow {
+      width: 14px;
+      height: 14px;
+      color: rgba(255, 252, 240, 0.34);
+      transition: transform 0.25s ease, color 0.25s ease;
+      flex-shrink: 0;
+    }
 
-        /* Bölümler Arası İnce Çizgi */
-        .divider {
-            height: 1px;
-            background: var(--line);
-            width: 100%;
-        }
+    .card:hover .arrow {
+      color: rgba(255, 252, 240, 0.88);
+      transform: translate(2px, -2px);
+    }
 
-        @media (max-width: 560px) {
-            .links-grid, .two-columns {
-                grid-template-columns: 1fr;
-                gap: 12px;
-            }
-            .link-col {
-                gap: 12px;
-            }
-        }
-    </style>
+    /* Sağ alt kutucuk */
+    .v2-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 10;
+      padding: 6px 13px;
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(255, 252, 240, 0.55);
+      text-decoration: none;
+      border-radius: 9px;
+      background: rgba(255, 252, 240, 0.035);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 252, 240, 0.1);
+      transition: all 0.2s ease;
+    }
+
+    .v2-btn:hover {
+      color: #fff;
+      background: rgba(255, 252, 240, 0.09);
+      border-color: rgba(255, 250, 232, 0.28);
+    }
+
+    @media (max-width: 560px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .name {
+        font-size: 2.8rem;
+      }
+    }
+  </style>
 </head>
 <body>
 
-    <div class="container">
-        <!-- En Üst: Özel Stilize Fatih -->
-        <header>
-            <h1>Fatih</h1>
-        </header>
+  <canvas id="lightCanvas"></canvas>
+  <div class="grain"></div>
 
-        <!-- 1. Blok: Sosyal, Network, Dev & Müzik -->
-        <div class="links-grid">
-            <a href="https://www.instagram.com/ffatih55/" target="_blank" rel="noopener noreferrer" class="link-item">
-                <div class="link-left">
-                    <i class="fa-brands fa-instagram"></i>
-                    <span class="link-name">Instagram</span>
-                </div>
-                <i class="fa-solid fa-arrow-up-right-from-square link-arrow"></i>
-            </a>
+  <main class="container">
+    <header class="header">
+      <h1 class="name"></h1>
+    </header>
 
-            <a href="https://github.com/ffatih55" target="_blank" rel="noopener noreferrer" class="link-item">
-                <div class="link-left">
-                    <i class="fa-brands fa-github"></i>
-                    <span class="link-name">GitHub</span>
-                </div>
-                <i class="fa-solid fa-arrow-up-right-from-square link-arrow"></i>
-            </a>
+    <!-- Sosyal & Müzik -->
+    <section class="grid">
+      <a href="https://instagram.com/ffatih55" target="_blank" rel="noopener" class="card">
+        <span class="card-left">
+          <span class="icon"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></span>
+          Instagram
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+      </a>
 
-            <a href="https://www.tiktok.com/@ffatih55" target="_blank" rel="noopener noreferrer" class="link-item">
-                <div class="link-left">
-                    <i class="fa-brands fa-tiktok"></i>
-                    <span class="link-name">TikTok</span>
-                </div>
-                <i class="fa-solid fa-arrow-up-right-from-square link-arrow"></i>
-            </a>
+      <a href="https://github.com/ffatih55" target="_blank" rel="noopener" class="card">
+        <span class="card-left">
+          <span class="icon"><svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-1.93c-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></span>
+          GitHub
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+      </a>
 
-            <a href="https://www.linkedin.com/in/fatih-dursun-0844b7370/" target="_blank" rel="noopener noreferrer" class="link-item">
-                <div class="link-left">
-                    <i class="fa-brands fa-linkedin-in"></i>
-                    <span class="link-name">LinkedIn</span>
-                </div>
-                <i class="fa-solid fa-arrow-up-right-from-square link-arrow"></i>
-            </a>
+      <a href="https://www.tiktok.com/@ffatih55" target="_blank" rel="noopener" class="card">
+        <span class="card-left">
+          <span class="icon"><svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></span>
+          TikTok
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+      </a>
 
-            <a href="https://open.spotify.com/user/31pwl6hlz63kdvizcvwowfyls4xe" target="_blank" rel="noopener noreferrer" class="link-item">
-                <div class="link-left">
-                    <i class="fa-brands fa-spotify"></i>
-                    <span class="link-name">Spotify</span>
-                </div>
-                <i class="fa-solid fa-arrow-up-right-from-square link-arrow"></i>
-            </a>
+      <a href="https://www.linkedin.com/in/fatih-dursun-0844b7370" target="_blank" rel="noopener" class="card">
+        <span class="card-left">
+          <span class="icon"><svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></span>
+          LinkedIn
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+      </a>
 
-            <a href="https://stats.fm/user/ffatih55?range=lifetime" target="_blank" rel="noopener noreferrer" class="link-item">
-                <div class="link-left">
-                    <i class="fa-solid fa-chart-simple"></i>
-                    <span class="link-name">stats.fm</span>
-                </div>
-                <i class="fa-solid fa-arrow-up-right-from-square link-arrow"></i>
-            </a>
-        </div>
+      <a href="https://open.spotify.com/" target="_blank" rel="noopener" class="card">
+        <span class="card-left">
+          <span class="icon"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm4.59 14.42a.62.62 0 0 1-.86.21c-2.35-1.44-5.31-1.76-8.8-.96a.62.62 0 1 1-.28-1.22c3.82-.87 7.1-.5 9.73 1.11a.62.62 0 0 1 .21.86zm1.22-2.72a.78.78 0 0 1-1.07.26c-2.69-1.65-6.79-2.13-9.97-1.17a.78.78 0 0 1-.45-1.49c3.63-1.1 8.15-.57 11.23 1.33a.78.78 0 0 1 .26 1.07zm.11-2.83C14.7 8.95 9.39 8.77 6.32 9.71a.93.93 0 1 1-.54-1.78c3.52-1.07 9.39-.86 13.09 1.34a.93.93 0 0 1-.95 1.6z"/></svg></span>
+          Spotify
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+      </a>
 
-        <div class="divider"></div>
+      <a href="https://stats.fm/ffatih55" target="_blank" rel="noopener" class="card">
+        <span class="card-left">
+          <span class="icon"><svg viewBox="0 0 24 24"><path d="M5 12h3v8H5zm5.5-5h3v13h-3zM16 4h3v16h-3z"/></svg></span>
+          stats.fm
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+      </a>
+    </section>
 
-        <!-- 2. Blok: Sol (Steam Ekosistemi) | Sağ (Epic Games & Backloggd) -->
-        <div class="two-columns">
-            <!-- Sol Sütun -->
-            <div class="link-col">
-                <a href="https://steamcommunity.com/id/fatihh55/" target="_blank" rel="noopener noreferrer" class="link-item">
-                    <div class="link-left">
-                        <i class="fa-brands fa-steam"></i>
-                        <span class="link-name">Steam</span>
-                    </div>
-                    <i class="fa-solid fa-arrow-up-right-from-square link-arrow"></i>
-                </a>
+    <div class="divider"></div>
 
-                <a href="https://steamdb.info/calculator/76561199444192123/" target="_blank" rel="noopener noreferrer" class="link-item">
-                    <div class="link-left">
-                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c3.87 0 7 3.13 7 7 0 1.66-.58 3.19-1.55 4.39l-2.6-1.82c.4-.74.65-1.58.65-2.57 0-2.76-2.24-5-5-5s-5 2.24-5 5c0 .99.25 1.83.65 2.57l-2.6 1.82C5.58 15.19 5 13.66 5 12c0-3.87 3.13-7 7-7zm0 4.5c1.38 0 2.5 1.12 2.5 2.5s-1.12 2.5-2.5 2.5-2.5-1.12-2.5-2.5 1.12-2.5 2.5-2.5z"/></svg>
-                        <span class="link-name">SteamDB</span>
-                    </div>
-                    <i class="fa-solid fa-arrow-up-right-from-square link-arrow"></i>
-                </a>
+    <!-- Oyun -->
+    <section class="grid">
+      <a href="https://steamcommunity.com/id/fatihhdursun05" target="_blank" rel="noopener" class="card">
+        <span class="card-left">
+          <span class="icon"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-9.95 9.04l5.35 2.21a2.83 2.83 0 0 1 1.6-.49l.25-.01 2.41-3.5v-.05a3.78 3.78 0 1 1 3.78 3.78h-.09l-3.44 2.45v.2a2.85 2.85 0 0 1-5.64.57l-3.84-1.59A10 10 0 1 0 12 2zm-3.25 14.37-1.22-.5a2.14 2.14 0 0 0 3.91.57 2.13 2.13 0 0 0-1.15-2.79l1.26.52a1.57 1.57 0 0 1-1.22 2.9c-.56-.24-.95-.76-1.08-1.35zm6.69-9.15a2.52 2.52 0 1 0 0 5.04 2.52 2.52 0 0 0 0-5.04zm0 4.2a1.68 1.68 0 1 1 0-3.36 1.68 1.68 0 0 1 0 3.36z"/></svg></span>
+          Steam
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+      </a>
 
-                <a href="https://steamladder.com/profile/76561199444192123/" target="_blank" rel="noopener noreferrer" class="link-item">
-                    <div class="link-left">
-                        <i class="fa-solid fa-ranking-star"></i>
-                        <span class="link-name">SteamLadder</span>
-                    </div>
-                    <i class="fa-solid fa-arrow-up-right-from-square link-arrow"></i>
-                </a>
-            </div>
+      <a href="https://store.epicgames.com/" target="_blank" rel="noopener" class="card">
+        <span class="card-left">
+          <span class="icon"><svg viewBox="0 0 24 24"><path d="M4 3h16v14l-8 4-8-4V3zm3 3v8h10v-2H9v-1h7V9H9V8h8V6H7z"/></svg></span>
+          Epic Games
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+      </a>
 
-            <!-- Sağ Sütun -->
-            <div class="link-col">
-                <a href="https://store.epicgames.com/u/2bb21d5a4d594ebc9d7de6ce99f151e5" target="_blank" rel="noopener noreferrer" class="link-item">
-                    <div class="link-left">
-                        <svg viewBox="0 0 24 24"><path d="M4 2h16a1 1 0 0 1 1 1v14.3a2 2 0 0 1-1.15 1.81l-7.43 3.48a1 1 0 0 1-.84 0l-7.43-3.48A2 2 0 0 1 3 17.3V3a1 1 0 0 1 1-1zm3.5 4v10h9v-2.2H10v-1.8h5.5V9.8H10V8.2h6.5V6h-9z"/></svg>
-                        <span class="link-name">Epic Games</span>
-                    </div>
-                    <i class="fa-solid fa-arrow-up-right-from-square link-arrow"></i>
-                </a>
+      <a href="https://steamdb.info/" target="_blank" rel="noopener" class="card">
+        <span class="card-left">
+          <span class="icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12zm0 2a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg></span>
+          SteamDB
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+      </a>
 
-                <a href="https://backloggd.com/u/ffatih55/" target="_blank" rel="noopener noreferrer" class="link-item">
-                    <div class="link-left">
-                        <i class="fa-solid fa-gamepad"></i>
-                        <span class="link-name">Backloggd</span>
-                    </div>
-                    <i class="fa-solid fa-arrow-up-right-from-square link-arrow"></i>
-                </a>
-            </div>
-        </div>
-    </div>
+      <a href="https://www.backloggd.com/" target="_blank" rel="noopener" class="card">
+        <span class="card-left">
+          <span class="icon"><svg viewBox="0 0 24 24"><path d="M6 7h12a4 4 0 0 1 4 4v2a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4v-2a4 4 0 0 1 4-4zm1 3v2H5v2h2v2h2v-2h2v-2H9v-2H7zm9 1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm2 2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg></span>
+          Backloggd
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+      </a>
 
-    <script>
-        // Sağ tık ve kaynak kodu kısayolları engeli
-        document.addEventListener('contextmenu', e => e.preventDefault());
-        document.addEventListener('keydown', e => {
-            if (
-                e.key === 'F12' ||
-                (e.ctrlKey && e.shiftKey && ['I', 'J', 'C'].includes(e.key.toUpperCase())) ||
-                (e.ctrlKey && ['U', 'S'].includes(e.key.toUpperCase()))
-            ) {
-                e.preventDefault();
-            }
-        });
-    </script>
+      <a href="https://steamladder.com/" target="_blank" rel="noopener" class="card">
+        <span class="card-left">
+          <span class="icon"><svg viewBox="0 0 24 24"><path d="M9 4h6v6h4v10H5V10h4V4zm2 2v12h2V6h-2zm-4 6v6h2v-6H7zm8 0v6h2v-6h-2z"/></svg></span>
+          SteamLadder
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+      </a>
+    </section>
+  </main>
 
+  <a href="eski.html" class="v2-btn">v2 →</a>
+
+  <script>
+    // Kart içi fare yansıması
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      });
+    });
+
+    // Fiziksel Hacimsel (Volumetric) Işık Motoru
+    const canvas = document.getElementById('lightCanvas');
+    const ctx = canvas.getContext('2d');
+    let w, h, dpr;
+
+    const shafts = Array.from({ length: 14 }, (_, i) => ({
+      baseAngle: ((i / 13) - 0.5) * 1.15,
+      spread: 0.045 + Math.random() * 0.075,
+      speed: 0.18 + Math.random() * 0.25,
+      phase: Math.random() * Math.PI * 2,
+      alpha: 0.028 + Math.random() * 0.045,
+      length: 0.85 + Math.random() * 0.35
+    }));
+
+    const motes = Array.from({ length: 55 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: Math.random() * 1.25 + 0.3,
+      vy: Math.random() * 0.00022 + 0.00006,
+      vx: (Math.random() - 0.5) * 0.00012,
+      a: Math.random() * 0.4 + 0.08,
+      p: Math.random() * Math.PI * 2
+    }));
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function render(t) {
+      const time = t * 0.001;
+      ctx.clearRect(0, 0, w, h);
+
+      const ox = w * 0.5;
+      const oy = -h * 0.06;
+      const maxLen = Math.hypot(w, h) * 1.15;
+
+      // 1. Geniş atmosferik sis / halo
+      const ambient = ctx.createRadialGradient(ox, oy + h * 0.04, 10, ox, oy + h * 0.18, Math.max(w, h) * 0.72);
+      ambient.addColorStop(0, 'rgba(255, 250, 232, 0.36)');
+      ambient.addColorStop(0.18, 'rgba(255, 244, 214, 0.14)');
+      ambient.addColorStop(0.45, 'rgba(235, 224, 198, 0.04)');
+      ambient.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = ambient;
+      ctx.fillRect(0, 0, w, h);
+
+      // 2. Üst üste binen yumuşak ışık hüzmeleri
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+
+      for (const s of shafts) {
+        const sway = Math.sin(time * s.speed + s.phase) * 0.045;
+        const angle = s.baseAngle + sway;
+        const pulse = 0.7 + 0.3 * Math.sin(time * (s.speed * 1.3) + s.phase * 2);
+        const len = maxLen * s.length;
+        const halfSpread = s.spread * (0.9 + 0.12 * Math.sin(time * 0.35 + s.phase));
+
+        const x1 = ox + Math.sin(angle - halfSpread) * len;
+        const y1 = oy + Math.cos(angle - halfSpread) * len;
+        const x2 = ox + Math.sin(angle + halfSpread) * len;
+        const y2 = oy + Math.cos(angle + halfSpread) * len;
+
+        const mx = ox + Math.sin(angle) * len;
+        const my = oy + Math.cos(angle) * len;
+
+        const grad = ctx.createLinearGradient(ox, oy, mx, my);
+        const a = s.alpha * pulse;
+        grad.addColorStop(0, `rgba(255, 252, 238, ${a * 2.2})`);
+        grad.addColorStop(0.16, `rgba(255, 246, 218, ${a * 1.35})`);
+        grad.addColorStop(0.45, `rgba(240, 228, 198, ${a * 0.45})`);
+        grad.addColorStop(0.8, `rgba(220, 208, 180, ${a * 0.08})`);
+        grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+
+        ctx.beginPath();
+        ctx.moveTo(ox, oy);
+        ctx.lineTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.closePath();
+        ctx.fillStyle = grad;
+        ctx.filter = 'blur(18px)';
+        ctx.fill();
+      }
+
+      // 3. Parlak çekirdek kaynak
+      ctx.filter = 'blur(24px)';
+      const core = ctx.createRadialGradient(ox, oy + h * 0.05, 0, ox, oy + h * 0.05, 190);
+      core.addColorStop(0, 'rgba(255, 254, 246, 0.85)');
+      core.addColorStop(0.35, 'rgba(255, 246, 220, 0.25)');
+      core.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = core;
+      ctx.fillRect(ox - 240, 0, 480, 320);
+
+      // 4. Süzülen toz zerrecikleri
+      ctx.filter = 'none';
+      for (const m of motes) {
+        m.y += m.vy;
+        m.x += m.vx + Math.sin(time * 0.6 + m.p) * 0.00004;
+        if (m.y > 1.02) {
+          m.y = -0.02;
+          m.x = Math.random();
+        }
+        const px = m.x * w;
+        const py = m.y * h;
+        const dx = (px - ox) / (w * 0.42);
+        const coneMask = Math.max(0, 1 - Math.abs(dx) * (1.2 - m.y * 0.4));
+        const depthFade = Math.max(0, 1 - m.y * 0.85);
+        const twinkle = 0.65 + 0.35 * Math.sin(time * 2 + m.p);
+        const alpha = m.a * coneMask * depthFade * twinkle;
+
+        if (alpha > 0.01) {
+          ctx.beginPath();
+          ctx.arc(px, py, m.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 250, 232, ${alpha})`;
+          ctx.fill();
+        }
+      }
+
+      ctx.restore();
+      requestAnimationFrame(render);
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+    requestAnimationFrame(render);
+  </script>
 </body>
 </html>
